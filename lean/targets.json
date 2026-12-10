@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090134-00B6-CantoneAffinePrimitivityPairCriterion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a geometric characterization of primitivity by proving the following pair criterion.\n\nFor every $r\\in Z$, consider each inclusion-minimal subset $C\\subseteq Z\\setminus\\{r\\}$ with $r\\in\\operatorname{conv}_{\\mathbb R}(C)$. Form these implications on subsets of $Z$.\n\n- For each $s\\in C$, use $\\{r\\}\\Rightarrow s$.\n- For each $s\\in C$ and $t\\in Z$, use $\\{s,t\\}\\Rightarrow r$ if $r\\notin\\operatorname{conv}_{\\mathbb R}((C\\setminus\\{s\\})\\cup\\{t\\})$.\n\nA set satisfies an implication if it contains the conclusion whenever it contains all the premises. For $U\\subseteq Z$, let $H(U)$ be the least subset of $Z$ containing $U$ and satisfying all the implications.\n\nProve that the geometry on $Z$ is primitive if and only if $H(\\{a,b\\})=Z$ for every pair of distinct points $a,b\\in Z$.",
+          "title": "Geometric Criterion for Primitive Affine Convex Geometries (Cantone et al., Problem 4.8)",
+          "value": "The criterion tests primitivity using only convex-hull incidences of the point configuration and rule closure from pairs. A proper pair closure certifies nonprimitivity."
+        },
+        "zh": {
+          "statement": "证明下述点对判据，从而给出原始性的几何刻画。\n\n对每个 $r\\in Z$，考虑所有按包含关系极小且满足 $r\\in\\operatorname{conv}_{\\mathbb R}(C)$ 的子集 $C\\subseteq Z\\setminus\\{r\\}$。在 $Z$ 的子集上采用以下蕴含规则。\n\n- 对每个 $s\\in C$，采用 $\\{r\\}\\Rightarrow s$。\n- 对每个 $s\\in C$ 和 $t\\in Z$，若 $r\\notin\\operatorname{conv}_{\\mathbb R}((C\\setminus\\{s\\})\\cup\\{t\\})$，则采用 $\\{s,t\\}\\Rightarrow r$。\n\n若一个集合包含某条规则的全部前提时也包含其结论，就称该集合满足这条规则。对 $U\\subseteq Z$，令 $H(U)$ 为 $Z$ 中包含 $U$ 且满足全部规则的最小子集。\n\n证明 $Z$ 上的凸几何是原始的，当且仅当每对不同的点 $a,b\\in Z$ 都满足 $H(\\{a,b\\})=Z$。",
+          "title": "仿射凸几何原始性的几何判据（Cantone 等，第 4.8 题）",
+          "value": "该判据只需检查点集的凸包包含关系，并从各点对计算规则闭包。若某点对的闭包是原点集的真子集，就能据此证实该几何可作非平凡分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Domenico Cantone",
+          "Jean-Paul Doignon",
+          "Alfio Giarlotta",
+          "Stephen Watson"
+        ],
+        "locator": "§4.1, Problem 4.8, printed p. 21 and PDF p. 21.",
+        "path": "README.md",
+        "prior_credit": "Cantone, Doignon, Giarlotta and Watson posed Problem 4.8 and gave the closed-set criterion of Corollary 4.6. The TrureTuring dossier gives the coordinate-derived pair criterion and its proof. The target uses the equivalent failed-replacement form of its binary rule and Corollary 4.6 for the primitivity predicate.",
+        "revision": "922720248098e3aa98e71500dc6d45efd25a53f2",
+        "sha256": "4514b2a3f48cd15f76e35340b442674cb275dfd64982e3e5da9ad5421381b810"
+      },
+      "state": "preparing",
+      "target_digest": "0823a2ad1fee3984b3b0ac1966541b0bd4ef3da689e93254f7f3adfa34f5e185"
+    }
+  }
 }
