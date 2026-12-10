@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is permitted. Its coordinate space has one point, which supplies the singleton case.",
+      "clause": "affine-domain",
+      "conclusion": "The implications from finiteness and nonemptiness govern the entire primitivity equivalence.",
+      "definitions": "Fin d → ℝ gives the real coordinate model for the affine space in Example 2.6, with one coordinate per index.",
+      "dependencies": "The coordinate model uses Mathlib real vector space instances. Example 2.6 and §4.1 identify induced realizations up to isomorphism.",
+      "hypotheses": "The hypotheses Z.Finite and Z.Nonempty encode the two ground-set conditions in the frozen manuscript.",
+      "nonvacuity": "A singleton satisfies the hypotheses in any dimension. Two distinct points satisfy them in dimension one.",
+      "quantifiers": "The target quantifies over every natural dimension and every set of real coordinate vectors in that dimension.",
+      "scope_and_credit": "Example 2.6 supplies the affine domain. The target covers all its finite realizations, including configurations of smaller affine dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and Z itself are closed under the induced closure, as are singletons of Z.",
+      "clause": "induced-closure",
+      "conclusion": "Equality to the input A expresses closedness in the induced geometry, the condition needed for the V1 and V2 quantifiers.",
+      "definitions": "The real convex hull is intersected with the ground set, as in the formula of Example 2.6.",
+      "dependencies": "ClosedIn uses Mathlib convexHull over ℝ and the set intersection with the finite affine ground set.",
+      "hypotheses": "The equation defining ClosedIn entails A ⊆ Z because its left operand is a subset of Z.",
+      "nonvacuity": "For the points 0, 1, 2 on the real line the endpoints close to all three points, which distinguishes the induced closure from the identity.",
+      "quantifiers": "The manuscript gives the closure for every subset A of Z. ClosedIn tests fixed points of this operation.",
+      "scope_and_credit": "Paper §2.1, Example 2.6, p. 4 gives the closure. The Lean predicate names the closed sets of that same geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On one or two points there is no proper subset of cardinality greater than one, so primitivity holds.",
+      "clause": "primitivity",
+      "conclusion": "V1 requires G ∪ S to be closed when G is closed and its intersection with S is a singleton. V2 requires (Z ∖ S) ∪ (H ∩ S) to be closed for every closed H.",
+      "definitions": "Definition 3.1 defines resolution and nontriviality. Definition 3.6 defines primitivity by absence of a nontrivial resolution, expressed here through Corollary 4.6.",
+      "dependencies": "The paper links the resolution definition to the two closed-set conditions through Theorems 3.8, 3.18 and 4.3 and Corollary 4.6.",
+      "hypotheses": "Finite Z makes S ⊆ Z, S ≠ Z and 1 < S.ncard equivalent to a subset with cardinality strictly between one and the size of Z. Theorem 3.18 supplies the upper bound |Z| for Corollary 4.6.",
+      "nonvacuity": "Three points in convex position admit a two-element proper fiber satisfying both V conditions, since all subsets are closed.",
+      "quantifiers": "The negated existential ranges over all candidate fibers S. Each of the V1 and V2 requirements ranges over all closed sets of the induced geometry.",
+      "scope_and_credit": "Cantone, Doignon, Giarlotta and Watson supply the resolution concept and the V properties. The latter serve as the source-side predicate for Problem 4.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An extreme point has no support among the other ground points. An empty C cannot support a root because its hull is empty.",
+      "clause": "minimal-support",
+      "conclusion": "All and only the inclusion-minimal supports specified in the manuscript qualify to generate implications.",
+      "definitions": "Minimal support requires the root to be a ground point in the real convex hull of C, with C drawn from the other ground points.",
+      "dependencies": "This predicate uses the ordinary real convex hull. The target relies on hull membership and minimality to specify the supports without a simplex data structure.",
+      "hypotheses": "The Lean proper-subset test combines D ⊆ C and D ≠ C, so the full support is exempt from the exclusion.",
+      "nonvacuity": "The endpoints of a segment minimally support a ground point in its interior. Both singleton and empty proper subsets fail to support that point.",
+      "quantifiers": "RuleClosed considers every ambient r and C that satisfy MinimalSupport. Minimality quantifies over every proper subset D of C.",
+      "scope_and_credit": "The fixed TrureTuring dossier line 29 supplies the support convention. Proposition 4.9 in the paper also discusses minimal convex representations in its separate argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If r lies outside a candidate S, the unary requirement for that root is automatically satisfied.",
+      "clause": "unary-rule",
+      "conclusion": "Membership of the root forces membership of each support point. This is the direction of the unary arrow in both languages.",
+      "definitions": "Set membership r ∈ S tests the singleton premise and inclusion C ⊆ S asserts all its conclusions.",
+      "dependencies": "The test uses MinimalSupport and the membership relation of the candidate subset in RuleClosed.",
+      "hypotheses": "The support hypothesis ensures r and every conclusion belong to Z. RuleClosed is checked for each candidate S contained in Z.",
+      "nonvacuity": "A closure seeded with a midpoint includes both endpoints of the segment supporting it, illustrating the unary direction.",
+      "quantifiers": "For each minimal support the unary implication is imposed on every support point, which Lean packages as C ⊆ S.",
+      "scope_and_credit": "The unary rule occurs in the TrureTuring pair test at dossier line 31 and serves as part of the proposed characterization of Problem 4.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When t = s, the original support is restored and the rule does not fire. When t is a different support vertex, the replacement set equals C ∖ {s}, so minimality gives failure.",
+      "clause": "binary-rule",
+      "conclusion": "A failed replacement forces the root from the two premises. In dossier line 32 it is expressed as exclusion from the cone rooted at r in directions r − b for b ∈ C ∖ {s}.",
+      "definitions": "The Lean insert of t into C ∖ {s} describes the displayed set union with {t}. Negated hull membership gives the precise trigger.",
+      "dependencies": "By minimality r is outside the hull of C ∖ {s}. Any successful representation using t then has positive t weight. Solving for t gives r plus a nonnegative combination of the dossier directions, and normalization reverses this correspondence.",
+      "hypotheses": "For the implication to force r, both s and t must lie in S and the new hull must omit r. These conditions are separate premises in Lean.",
+      "nonvacuity": "With the two endpoints supporting a midpoint, replacing one endpoint by the other leaves a singleton and forces the midpoint from the pair.",
+      "quantifiers": "For each minimal support (r,C), the clause ranges over every s in C and t in Z under the stated replacement test.",
+      "scope_and_credit": "The translated-cone description is due to the dossier. This formal target expresses the same test through ordinary convex-hull membership on the unchanged ground configuration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seed may be empty or equal to Z. Since every rule has a nonempty premise, the empty seed closes to the empty set, and Z is already rule-closed.",
+      "clause": "least-rule-closure",
+      "conclusion": "The intersection contains U and satisfies the rules because every member of the family satisfies them. Containment in all such S gives leastness.",
+      "definitions": "The set comprehension tests whether x belongs to the intersection of all such S, the least rule-closed superset of U.",
+      "dependencies": "RuleHull depends on RuleClosed, which encodes the ground subset restriction and both types of implications.",
+      "hypotheses": "The manuscript requires the seed to lie in Z. The theorem supplies this by the two seed membership hypotheses.",
+      "nonvacuity": "The family of supersets in the definition is inhabited by Z. Every conclusion of a rule belongs to Z by the support conditions.",
+      "quantifiers": "For each seed U ⊆ Z the definition quantifies over every rule-closed S that contains U.",
+      "scope_and_credit": "Dossier line 34 gives the least closure and its intersection interpretation. The target formalizes that interpretation for the problem statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the pair statement holds vacuously. For two points every distinct pair is the ground set and already has full closure.",
+      "clause": "pair-equivalence",
+      "conclusion": "The target asks for both implications of the displayed equivalence. In the dossier a proper pair closure supplies a shrinkable set, and any shrinkable set contains a pair whose closure stays inside it.",
+      "definitions": "The left side uses primitivity via the paper’s closed-set conditions. The right side compares each least rule closure to the entire ground set.",
+      "dependencies": "The correspondence uses the paper’s characterization of resolvability and the dossier’s identification of rule-closed proper sets of size at least two with shrinkable sets.",
+      "hypotheses": "Both directions use the same finite nonempty affine realization. The condition on the pair is exactly distinctness and membership.",
+      "nonvacuity": "For at least three points in convex position the rules are empty and some pair has proper closure. The dossier collinear example gives whole-ground generation with genuine rule applications.",
+      "quantifiers": "The right side universally quantifies a and b with membership in Z and the inequality a ≠ b. The unordered seed represents their two-element set.",
+      "scope_and_credit": "Problem 4.8 is the paper authors’ open characterization question. TrureTuring supplies the pair criterion at dossier lines 27–44. The extra witness and complexity results do not enter this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e35beafd41ed8cd331b49f77c3f23b216dd7c62feb92dc0a0d10b9e6f9bba05",
+  "repository": "lean4human/L4H-20261210-090134-00B6-CantoneAffinePrimitivityPairCriterion",
+  "reviewer_operation": "site-review-BwHBR54Hen40L2wGmrwDRn06ErHWCCAD4C_0ALye3D0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchored clauses cover the domain, induced closure, primitivity, minimal supports, the unary and binary implications, the least rule closure and both directions of the distinct-pair criterion. Corollary 4.6 supplies the exact V conditions for the paper’s notion of primitivity. The fixed TrureTuring dossier contains the full criterion stated in Lean and supplies the translated-cone form of the equivalent replacement condition. Both decoded translations preserve the quantifiers, hypotheses and conclusion.",
+  "source_digest": "4514b2a3f48cd15f76e35340b442674cb275dfd64982e3e5da9ad5421381b810",
+  "target_id": "proposition"
+}
